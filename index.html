@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+html,body,#map{width:100%;height:100%;padding:0;margin:0;}
+</style>
+
+<title>Mój pierwszy geoportal w Leaflet</title>
+<link rel="icon"  type="image/png" href="favicon2.png"/>
+<meta charset="UTF-8">
+</head>
+
+<body>
+<div id="map">
+
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<script src="leaflet/leaflet.js"></script>
+
+<script>
+
+var mymap = L.map('map', {maxZoom:20}).setView([49.22, 22.50],11)
+var mapa_podk = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19,
+    attribution: 'Tiles &copy; Esri'
+});
+mapa_podk.addTo(mymap);
+
+// var popup=L.popup().setLatLng([52.02, 20.19]).setContent("Samotny popup w centrum mapy").openOn(mymap);
+// var marker=L.marker([52.02, 20.19]).addTo(mymap);
+// marker.bindPopup("Popup przypięty do markera");
+// marker.bindTooltip("<b>tooltip</b>").openTooltip();
+
+var geojson_points = {
+	"type": "FeatureCollection",
+	"name": "my_points",
+	"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+	"features":
+	[
+	{ "type": "Feature", "properties": {"nazwa": "domek", "liczba": 1}, "geometry": { "type": "Point", "coordinates": [ 20.19, 52.02 ] } },
+	{ "type": "Feature", "properties": {"nazwa": "drzewko", "liczba": 2}, "geometry": { "type": "Point", "coordinates": [ 20.18, 52.03 ] } }
+	]
+}
+var points_layer = L.geoJSON(geojson_points, {
+	onEachFeature: oEF,
+	pointToLayer: PToL
+}).addTo(mymap);
+
+function PToL(feature, latlng) {
+	style = {radius:5, opacity: 1, color: 'rgba(0, 0, 0, 1.0)', weight: 0.8, fill:true, fillOpacity: 1, fillColor: 'red'}
+	return L.circleMarker(latlng, style);
+}
+
+function oEF (feature, layer) {
+	var props = feature.properties;
+	layer.bindTooltip(props.liczba+'<br>'+props.nazwa,
+	{permanent: true}
+	);
+}
+L.control.scale().addTo(mymap);
+var baseLayers = {
+	"Mapa podkładowa": mapa_podk
+};
+var overlays = {
+	"Moje punkty": points_layer,
+};
+L.control.layers(baseLayers, overlays).addTo(mymap);
+
+mymap.attributionControl.setPrefix(
+	'<a href="http://leafletjs.com">Leaflet</a> | Mój pierwszy geoportal',
+	);
+</script>
+
+
+</body>
+</html>
