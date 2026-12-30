@@ -165,7 +165,7 @@ function oEF (feature, layer) {
 L.control.scale().addTo(mymap);
 
 var baseLayers = {
-	"Mapa podkładowa": mapa_podk,
+	"Mapa ogólnogeograficzna": mapa_podk,
 	"Mapa satelitarna": mapa_sat,
 	"Ortofotomapa": mapa_orto
 };
@@ -177,7 +177,7 @@ var overlays = {
 L.control.layers(baseLayers, overlays).addTo(mymap);
 
 mymap.attributionControl.setPrefix(
-	'<a href="http://leafletjs.com">Leaflet</a> | Mój pierwszy geoportal',
+	'<a href="http://leafletjs.com">Leaflet</a> | Mój pierwszy geoportal - Nieistniejące już wsie w Bieszczadach',
 	);
 	
 L.control.Legend({
